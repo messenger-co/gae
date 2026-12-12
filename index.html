@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallop Adolf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&family=Bungee&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+<canvas id="stage"></canvas>
+
+<div id="hud">
+  <div class="meter you">
+    <span>Your hands</span>
+    <div class="bar"><i id="youBar"></i></div>
+  </div>
+  <div class="meter him">
+    <span id="himName">Adolf</span>
+    <div class="bar"><i id="himBar"></i></div>
+  </div>
+  <div class="tally">
+    <b id="score">0</b>
+    <span id="combo"></span>
+  </div>
+</div>
+
+<div id="banner" aria-live="polite"><b></b><span></span></div>
+<div id="nohands">Show your hands to the camera</div>
+
+<section class="screen" id="title">
+  <div class="board">
+    <h1>Wallop<br>Adolf</h1>
+    <p>Step up to the stall. Your real hands flick, pinch, punch, grab, slap and shoot the worst puppet in history.</p>
+    <div class="row">
+      <button id="playCam" class="main">Play with webcam</button>
+      <button id="playMouse">Play with mouse</button>
+    </div>
+    <p class="small" id="status">A black box covers your face before any picture appears. Video stays on this computer.</p>
+  </div>
+</section>
+
+<section class="screen" id="levels">
+  <div class="board wide">
+    <h2>Pick a level</h2>
+    <ol id="levelList"></ol>
+    <div class="row">
+      <button id="endless">Endless show</button>
+      <button id="backTitle">Back to start</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="upgrade">
+  <div class="board wide">
+    <h2 id="winTitle">Level cleared</h2>
+    <p id="winText"></p>
+    <div id="cards"></div>
+    <p class="small">Pick one prize. Point at it and hold your hand still, or click.</p>
+  </div>
+</section>
+
+<section class="screen" id="lose">
+  <div class="board">
+    <h2>Your hands gave out</h2>
+    <p id="loseText"></p>
+    <div class="row">
+      <button id="retry" class="main" data-dwell>Try again</button>
+      <button id="toLevels" data-dwell>Pick a level</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="pause">
+  <div class="board">
+    <h2>Paused</h2>
+    <div class="row">
+      <button id="resume" class="main" data-dwell>Keep playing</button>
+      <button id="restart">Restart level</button>
+      <button id="quit">Pick a level</button>
+    </div>
+    <h3>How the moves work</h3>
+    <dl>
+      <dt>Flick (búng)</dt><dd>Away from him, press a finger against your thumb, hold to charge, then let it snap open.</dd>
+      <dt>Punch</dt><dd>Make a fist and swing it fast, or jab at the camera.</dd>
+      <dt>Grab and throw</dt><dd>Rest a fist on him, or close your open hand on him. Swing, then open your hand to let go.</dd>
+      <dt>Pinch (véo)</dt><dd>Nip his cheek or coat with thumb and finger. Pull to stretch, open to let it snap.</dd>
+      <dt>Slap</dt><dd>Sweep an open hand across him. It also sends bullets back.</dd>
+      <dt>Shoot</dt><dd>Point your index finger like a gun. It fires by itself.</dd>
+    </dl>
+  </div>
+</section>
+
+<nav id="moves" aria-label="Moves"></nav>
+<div id="tools">
+  <button id="zoomOut" title="Make the camera picture smaller">Zoom out</button>
+  <button id="zoomIn" title="Make the camera picture bigger">Zoom in</button>
+  <button id="btnCensor">Hide whole picture</button>
+  <button id="btnRig" title="Show or hide the tracking skeleton on your hands">Hide rig</button>
+  <button id="btnSound">Sound off</button>
+  <button id="btnPause">Pause</button>
+</div>
+
+<canvas id="hands"></canvas>
+<script src="tracking.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
